@@ -14,6 +14,7 @@ const initialForm = {
   date: "",
   basePrice: "",
   tags: "",
+  agenda: "",
 };
 
 type FormState = typeof initialForm;
@@ -56,7 +57,10 @@ export default function OrganizerPage() {
         .split(",")
         .map((t) => t.trim())
         .filter(Boolean),
-      agenda: ["Opening Session", "Keynote", "Closing remarks"],
+      agenda: form.agenda
+        .split("\n")
+        .map((item) => item.trim())
+        .filter(Boolean),
       ticketTiers: [
         {
           id: "standard",
@@ -77,8 +81,8 @@ export default function OrganizerPage() {
         Create conference
       </h1>
       <p className="mt-2 text-sm text-gray-600">
-        Fill in the basic details. This is a demo, so only essential fields are
-        required.
+        Fill in the basic details, agenda, and pricing. This is a demo, so only
+        a few core fields are required.
       </p>
 
       <form
@@ -183,6 +187,18 @@ export default function OrganizerPage() {
               placeholder="React, Frontend, SaaS"
             />
           </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <label className="block text-xs font-medium text-gray-700">
+            Agenda (one item per line)
+          </label>
+          <textarea
+            value={form.agenda}
+            onChange={(e) => handleChange("agenda", e.target.value)}
+            className="min-h-[96px] w-full rounded-lg border px-3 py-2 text-sm outline-none ring-0 transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            placeholder={"Opening session\nKeynote\nPanel discussion"}
+          />
         </div>
 
         <div className="flex items-center justify-end gap-3 pt-2">

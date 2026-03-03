@@ -72,7 +72,7 @@ export default function ConferenceDetailPage() {
             <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
               Tickets
             </h2>
-            <div className="mt-3 grid gap-3">
+            <div className="mt-3 grid grid-cols-2 gap-4">
               {conference.ticketTiers.map((tier) => (
                 <TicketTierCard key={tier.id} tier={tier} />
               ))}
