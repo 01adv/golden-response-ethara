@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import type { Conference } from "@/lib/types";
+import type { Conference, TicketTier } from "@/lib/types";
 import { getAllConferences, formatConferenceDate } from "@/lib/utils";
 import TicketTierCard from "@/components/TicketTierCard";
 import BookingModal from "@/components/BookingModal";
@@ -11,11 +11,17 @@ export default function ConferenceDetailPage() {
   const params = useParams<{ id: string }>();
   const [conference, setConference] = useState<Conference | null>(null);
   const [open, setOpen] = useState(false);
+  const [selectedTier, setSelectedTier] = useState<TicketTier | null>(null);
 
   useEffect(() => {
     const all = getAllConferences();
     const found = all.find((c) => c.id === params.id);
-    setConference(found ?? null);
+
+    const timeoutId = window.setTimeout(() => {
+      setConference(found ?? null);
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [params.id]);
 
   if (!conference) {
@@ -74,16 +80,16 @@ export default function ConferenceDetailPage() {
             </h2>
             <div className="mt-3 grid grid-cols-2 gap-4">
               {conference.ticketTiers.map((tier) => (
-                <TicketTierCard key={tier.id} tier={tier} />
+                <TicketTierCard
+                  key={tier.id}
+                  tier={tier}
+                  onSelect={(chosenTier) => {
+                    setSelectedTier(chosenTier);
+                    setOpen(true);
+                  }}
+                />
               ))}
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-black px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-gray-900"
-            >
-              Book ticket
-            </button>
           </section>
 
           <section>
@@ -104,7 +110,12 @@ export default function ConferenceDetailPage() {
         </aside>
       </section>
 
-      <BookingModal open={open} onClose={() => setOpen(false)} />
+      <BookingModal
+        open={open}
+        onClose={() => setOpen(false)}
+        tier={selectedTier}
+        conferenceTitle={conference.title}
+      />
     </main>
   );
 }
