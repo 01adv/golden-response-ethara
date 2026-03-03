@@ -12,31 +12,17 @@ Everything runs **client-side** with **mock data + localStorage**, with no backe
 
 #### Dashboard / Home (Conference listing)
 
-```text
-public/demo-img/Dashboard.png
-```
+![Dashboard](public/demo-img/Dashboard.png)
 
 #### Conference detail + ticket booking
 
-```text
-public/demo-img/conference-detail.png
-public/demo-img/book-ticket.png
-```
+![Conference detail](public/demo-img/conference-detail.png)
+
+![Book ticket](public/demo-img/book-ticket.png)
 
 #### Create conference (Organizer flow)
 
-```text
-public/demo-img/create-conf.png
-```
-
-You can embed these in markdown as images if your viewer renders local assets, for example:
-
-```md
-![Dashboard](public/demo-img/Dashboard.png)
-![Conference detail](public/demo-img/conference-detail.png)
-![Book ticket](public/demo-img/book-ticket.png)
 ![Create conference](public/demo-img/create-conf.png)
-```
 
 ## Features
 
