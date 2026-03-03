@@ -6,11 +6,34 @@ interface Props {
   conference: Conference;
 }
 
+const GRADIENTS = [
+  "from-pink-50 via-pink-100 to-rose-50",
+  "from-sky-50 via-blue-100 to-indigo-50",
+  "from-green-50 via-emerald-100 to-teal-50",
+  "from-yellow-50 via-orange-100 to-orange-50",
+  "from-purple-50 via-violet-100 to-purple-50",
+] as const;
+
+const getGradientForId = (id: string): string => {
+  let hash = 0;
+
+  for (let i = 0; i < id.length; i += 1) {
+    hash = id.charCodeAt(i) + ((hash << 5) - hash);
+  }
+
+  const index = Math.abs(hash) % GRADIENTS.length;
+
+  return GRADIENTS[index];
+};
+
 export default function ConferenceCard({ conference }: Props) {
-  const minPrice = Math.min(...conference.ticketTiers.map((t) => t.price));
+  const minPrice = Math.min(...conference.ticketTiers.map((tier) => tier.price));
+  const bgGradient = getGradientForId(conference.id);
 
   return (
-    <article className="flex flex-col justify-between rounded-xl border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article
+      className={`flex flex-col justify-between rounded-xl bg-gradient-to-br ${bgGradient} p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md`}
+    >
       <div>
         <h2 className="text-lg font-semibold text-gray-900">
           {conference.title}
